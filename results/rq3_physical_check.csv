@@ -1,0 +1,5 @@
+hierarchy,flights,baseline AUROC,top 3 sensors
+0,7336,0.729,"E1 OilP, amp1, OAT"
+1,2286,0.756,"E1 OilP, amp1, E1 CHT2"
+2,468,0.657,"E1 OilP, E1 OilT, amp1"
+3,1217,0.593,"amp2, OAT, E1 OilP"

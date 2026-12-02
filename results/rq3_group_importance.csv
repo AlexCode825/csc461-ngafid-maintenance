@@ -1,0 +1,6 @@
+group,n_sensors,AUROC_drop,sd_across_folds
+engine,10,0.2075,0.009
+electrical,4,0.0288,0.0019
+context,5,0.0184,0.0032
+throttle,2,0.0098,0.003
+fuel,2,0.0048,0.0034

@@ -1,0 +1,118 @@
+Data folder: /content/ngafid_data/2days
+
+=== HEADER ===
+shape: (11446, 10)
+columns: ['before_after', 'date_diff', 'flight_length', 'label', 'hierarchy', 'fold', 'class', 'target_class', 'hclass', 'number_flights_before']
+              before_after  date_diff  flight_length                      label hierarchy  fold  class  target_class  hclass  number_flights_before
+Master Index                                                                                                                                       
+1                        1         -1         4723.0  intake gasket leak/damage       NaN     0     10            10       0                      0
+2                        1         -2         4649.0  intake gasket leak/damage       NaN     0     10            10       0                      3
+7                        0          1         3482.0  intake gasket leak/damage       NaN     0     10             0       0                     -1
+9                        1         -1         4979.0  intake gasket leak/damage       NaN     0     10            10       0                      0
+11                       0          2         5204.0  intake gasket leak/damage       NaN     0     10             0       0                     -1
+
+Columns that might identify aircraft / date / event (needed for grouped splits, RQ2): ['date_diff']
+
+value counts for 'before_after':
+before_after
+0    5844
+1    5602
+
+value counts for 'hclass':
+hclass
+0    9310
+1    1165
+2     251
+3     645
+4      75
+
+value counts for 'target_class':
+target_class
+0     5844
+1      144
+2      143
+3      108
+4      161
+5       93
+6       80
+7      141
+8       76
+9       94
+10    2098
+11     269
+12      75
+13      75
+14    1024
+15     304
+16     254
+17      55
+18     211
+19     197
+
+value counts for 'class':
+class
+1      275
+2      265
+3      203
+4      299
+5      162
+6      153
+7      273
+8      154
+9      176
+10    4310
+11     597
+12     139
+13     169
+14    2260
+15     600
+16     512
+17     113
+18     403
+19     383
+
+value counts for 'fold':
+fold
+0    2290
+1    2289
+2    2289
+3    2289
+4    2289
+
+'number_flights_before' found in the header (-1 = flight is after the repair).
+
+mean date_diff per before_after value (negative = before the repair):
+                  mean  min  max  count
+before_after                           
+0             1.267283    1    2   5844
+1            -1.383970   -2   -1   5602
+
+crosstab before_after vs. flights before the repair:
+n_before       0.0   1.0   2.0   3.0  4.0   NaN
+before_after                                   
+0                0     0     0     0    0  5844
+1             1386  1221  1126  1009  859     1
+
+loaded cached features
+
+=== SIGNALS ===
+flights: 11446 | sensors: 23 | feature matrix: (11446, 161)
+flight length in seconds: min 605, median 5282, max 20679
+share of missing values per flight: mean 1.1%, max 55.0%
+
+Using positive class = before_after == 1 ('before maintenance'). Verify this with the crosstab above.
+
+=== BASELINES on the provided folds (fit on training folds only) ===
+logistic regression (balanced): accuracy 0.670 +/- 0.009 | AUROC 0.724 +/- 0.011   (per fold AUROC: 0.716, 0.727, 0.717, 0.715, 0.744)
+random forest: accuracy 0.663 +/- 0.011 | AUROC 0.725 +/- 0.010   (per fold AUROC: 0.718, 0.719, 0.729, 0.715, 0.743)
+Reference (dataset paper, binary accuracy): InceptionTime 75.5%, Conv-MHSA 76.0%, MiniRocket 59.8%
+
+=== RQ1 PREVIEW: recall (random forest) by number of flights before maintenance ===
+            recall  count
+n_before                 
+0.0       0.634199   1386
+1.0       0.642097   1221
+2.0       0.619893   1126
+3.0       0.630327   1009
+4.0       0.612340    859
+If recall does not rise as n_before gets smaller, the model may not be seeing progressive wear (H1).

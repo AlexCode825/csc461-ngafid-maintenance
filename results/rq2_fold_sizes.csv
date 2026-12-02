@@ -1,0 +1,16 @@
+split,fold,flights,share positive
+authors' folds,0,2290,0.49
+authors' folds,1,2289,0.509
+authors' folds,2,2289,0.492
+authors' folds,3,2289,0.479
+authors' folds,4,2289,0.476
+grouped by issue type,0,4310,0.487
+grouped by issue type,1,2260,0.453
+grouped by issue type,2,1644,0.516
+grouped by issue type,3,1567,0.488
+grouped by issue type,4,1665,0.521
+leave-hierarchy-out,0,7336,0.472
+leave-hierarchy-out,1,2286,0.51
+leave-hierarchy-out,2,1217,0.53
+leave-hierarchy-out,3,468,0.536
+leave-hierarchy-out,4,139,0.54
