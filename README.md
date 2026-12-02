@@ -78,9 +78,9 @@ values, and whether a repair-event identifier exists — it does not), builds th
 features per flight, and runs the two baselines over the authors' 5 folds. It writes
 `results/pilot_report.txt` and caches the features as `pilot_features.npz`.
 
-Everything beyond the baselines is in [`notebooks/CSC461_NGAFID.ipynb`](notebooks/CSC461_NGAFID.ipynb),
-which is committed **with its outputs**, so every table and figure in the report can be read
-without running anything. Section 0 of that notebook is idempotent and restores a session
+Everything beyond the baselines is in [`CSC461_NGAFID.ipynb`](CSC461_NGAFID.ipynb), which is
+committed **with its outputs**, so every table and figure in the report can be read without
+running anything. Section 0 of that notebook is idempotent and restores a session
 from cache; the later sections are independent of each other.
 
 All random seeds are fixed. Imputation and scaling are fitted per fold on training data only,
@@ -95,7 +95,7 @@ To run them, use the dataset authors' own code at
 
 | Path | What it holds |
 | --- | --- |
-| `notebooks/CSC461_NGAFID.ipynb` | The whole analysis, with outputs |
+| `CSC461_NGAFID.ipynb` | The whole analysis, with outputs |
 | `src/ngafid_pilot.py` | Download, inspect, build features, run the baselines |
 | `src/experiments.py` | Shared protocol: feature selection, models, out-of-fold scoring, bootstrap CIs, the three splits, RQ1–RQ3 |
 | `src/extras.py` | The oil-pressure investigation, binary quality metrics, expected cost, the multiclass tasks |
